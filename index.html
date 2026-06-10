@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Educação Financeira para Artur - Aventura do Dinheiro</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none; /* Evita seleção de texto, ajudando a focar nos cliques */
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Comic Neue', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+            background: linear-gradient(145deg, #f9eec1 0%, #f4e2b5 100%);
+            margin: 0;
+            padding: 12px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* CONTAINER PRINCIPAL GRANDE E FÁCIL */
+        .app-container {
+            max-width: 1200px;
+            width: 100%;
+            background: #fffef7;
+            border-radius: 70px 70px 70px 40px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+            overflow: hidden;
+            border: 4px solid #ffb74d;
+            transition: all 0.2s;
+        }
+
+        /* CABEÇALHO COM VOZ AMIGÁVEL */
+        .hero {
+            background: #ffaa33;
+            padding: 20px 20px 15px 25px;
+            color: #2d2b1f;
+            border-bottom: 8px solid #ff8c1a;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 span {
+            background: white;
+            border-radius: 60px;
+            padding: 5px 15px;
+            font-size: 1.5rem;
+            display: inline-block;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        /* BARRA DE ACESSIBILIDADE: botão de ouvir tudo e texto simples */
+        .access-toolbar {
+            background: #ffe0a3;
+            padding: 12px 20px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            border-bottom: 2px dashed #d49b3a;
+        }
+
+        .btn-speak {
+            background: #4c8baf;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            padding: 8px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: inherit;
+            transition: 0.2s;
+            box-shadow: 0 3px 0 #1f4f6e;
+        }
+
+        .btn-speak:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #1f4f6e;
+        }
+
+        .btn-speak:hover {
+            background: #2f6b92;
+        }
+
+        /* RESUMO DAS AULAS - CARDS IMAGINATIVOS E GRANDES */
+        .lessons-summary {
+            padding: 20px 25px;
+            background: #fdf8ed;
+        }
+
+        .section-title {
+            font-size: 1.9rem;
+            background: #ffd966;
+            display: inline-block;
+            padding: 5px 25px;
+            border-radius: 40px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .cards-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .card-lesson {
+            background: #faf2df;
+            border-left: 25px solid #f7b05e;
+            border-radius: 35px;
+            padding: 15px 20px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            transition: transform 0.1s ease;
+            cursor: pointer;
+        }
+
+        .card-lesson:active {
+            transform: scale(0.99);
+            background: #f7e9ce;
+        }
+
+        .card-lesson h3 {
+            font-size: 1.7rem;
+            margin: 0 0 8px 0;
+            color: #a5530b;
+        }
+
+        .card-lesson p {
+            font-size: 1.25rem;
+            line-height: 1.4;
+            margin: 6px 0;
+            color: #2c2b26;
+        }
+
+        .emoji-big {
+            font-size: 2rem;
+            vertical-align: middle;
+        }
+
+        /* DESAFIO DO CLIQUE - INTERATIVO E DIVERTIDO */
+        .challenge-area {
+            background: #fee1b5;
+            margin: 20px 25px;
+            border-radius: 60px;
+            padding: 20px;
+            text-align: center;
+            border: 3px solid #e9942f;
+        }
+
+        .challenge-area h2 {
+            font-size: 1.8rem;
+            margin-top: 0;
+        }
+
+        .click-challenge {
+            background: #ffb347;
+            padding: 25px;
+            border-radius: 70px;
+            cursor: pointer;
+            transition: 0.1s linear;
+            user-select: none;
+        }
+
+        .click-challenge:active {
+            background: #ff9c1a;
+            transform: scale(0.98);
+        }
+
+        .click-target {
+            font-size: 3.5rem;
+            font-weight: bold;
+            background: white;
+            display: inline-block;
+            padding: 20px 45px;
+            border-radius: 100px;
+            box-shadow: 0 8px 0 #b95b0a;
+            margin: 10px auto;
+        }
+
+        .feedback {
+            font-size: 1.7rem;
+            margin-top: 20px;
+            font-weight: bold;
+            background: #fff0c0;
+            border-radius: 50px;
+            padding: 10px;
+        }
+
+        /* QUIZ preparado para wayground, mas já com estilo simples e botões grandes */
+        .quiz-section {
+            background: #e9f0e6;
+            margin: 20px 25px 30px 25px;
+            border-radius: 55px;
+            padding: 20px;
+            border: 3px solid #81b64c;
+        }
+
+        .quiz-question {
+            background: white;
+            border-radius: 50px;
+            padding: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .quiz-question p {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 0 15px 0;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .quiz-option {
+            background: #cbe5b4;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.1s;
+            border: 1px solid #598b2c;
+        }
+
+        .quiz-option:active {
+            background: #9dc67c;
+            transform: scale(0.97);
+        }
+
+        .quiz-feedback-individual {
+            margin-top: 8px;
+            font-size: 1.2rem;
+            font-style: italic;
+            padding-left: 15px;
+            color: #3a5e1c;
+        }
+
+        .quiz-global-result {
+            background: #ffd966;
+            padding: 15px;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* para facilitar toque */
+        .click-challenge, .quiz-option, .btn-speak, .card-lesson {
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.7rem; }
+            .card-lesson h3 { font-size: 1.4rem; }
+            .card-lesson p { font-size: 1rem; }
+            .click-target { font-size: 2rem; padding: 12px 20px; }
+            .quiz-question p { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container" id="appRoot">
+    <div class="hero">
+        <h1>
+            💰✨ Olá, Artur! ✨💰
+            <span>Dinheiro & Futuro</span>
+        </h1>
+        <p>📢 Toque nos cards para ouvir o resumo! E faça os desafios sozinho 😊</p>
+    </div>
+    <div class="access-toolbar">
+        <button class="btn-speak" id="readAllBtn">🔊 Ouvir todas as aulas</button>
+        <div style="font-size:1.2rem; align-self:center;">🎧 Clique nos cards para ouvir cada aula</div>
+    </div>
+
+    <!-- RESUMO DAS 5 AULAS -->
+    <div class="lessons-summary">
+        <div class="section-title">📚 Nossas aulas legais</div>
+        <div class="cards-grid" id="lessonsGrid">
+            <!-- Aula 21 -->
+            <div class="card-lesson" data-audio="Aula 21: Da troca ao dinheiro. Antigamente não tinha dinheiro, as pessoas trocavam coisas: uma galinha por um peixe. Era difícil, né? Depois inventaram moedas de ouro e prata. O dinheiro nasceu para facilitar as trocas e deixar o comércio mais fácil! Que legal, né Artur?">
+                <h3>🐔 Aula 21: Da troca ao dinheiro</h3>
+                <p>📌 Escambo: trocar ovos por sapatos. Surgiu a moeda de metal! Dinheiro ajuda a comprar o que a gente precisa.</p>
+            </div>
+            <!-- Aula 22 -->
+            <div class="card-lesson" data-audio="Aula 22: O surgimento do papel-moeda. As moedas de metal eram pesadas e perigosas de carregar. Os ourives guardavam ouro e davam recibos de papel. Esse papel virou o primeiro dinheiro de papel. A chave é a confiança! As pessoas confiavam que podiam trocar o papel por ouro. Incrível, Artur!">
+                <h3>📜 Aula 22: Papel-moeda e confiança</h3>
+                <p>📌 Recibos de ouro viraram notas. Confiança é o segredo do dinheiro!</p>
+            </div>
+            <!-- Aula 23 -->
+            <div class="card-lesson" data-audio="Aula 23: Do dinheiro físico ao dinheiro eletrônico. Hoje usamos cartão, Pix e aplicativos no celular! É o mesmo dinheiro, mas digital. Fica mais fácil comprar joguinho online ou pagar sem carregar notas. O dinheiro físico ainda existe mas o digital é muito rápido e seguro!">
+                <h3>📱 Aula 23: Dinheiro digital</h3>
+                <p>📌 Pix, cartão, celular. Dinheiro que viaja na internet!</p>
+            </div>
+            <!-- Aula 24 -->
+            <div class="card-lesson" data-audio="Aula 24: Moedas digitais e criptomoedas. Existe o Drex, que é o Real digital do governo, seguro. E existem criptomoedas como Bitcoin, que não tem dono, seu valor sobe e desce muito. Cuidado, é arriscado! Legal saber a diferença, né Artur?">
+                <h3>🪙 Aula 24: Moedas digitais</h3>
+                <p>📌 Drex (seguro) x Bitcoin (descentralizado). Risco e inovação!</p>
+            </div>
+            <!-- Aula 25 -->
+            <div class="card-lesson" data-audio="Aula 25: Comércio digital e compras online. Hoje em dia compramos na internet: Shopee, Amazon, Mercado Livre. É prático, mas precisa ter autocontrole. Não comprar por impulso. Ver avaliações e pensar antes de clicar. Assim você cuida do seu dinheiro, Artur!">
+                <h3>🛒 Aula 25: Compras online</h3>
+                <p>📌 E-commerce, marketplaces, autocontrole. Compre só o que precisa!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DESAFIO DO CLIQUE - interação fácil e divertida -->
+    <div class="challenge-area">
+        <h2>⭐ Desafio do autocontrole e clique ⭐</h2>
+        <div class="click-challenge" id="clickChallengeBox">
+            <div class="click-target" id="clickTargetBtn">
+                🔘 CLIQUE AQUI
+            </div>
+        </div>
+        <div class="feedback" id="clickFeedback">
+            💪 Clique no botão grande para aprender sobre autocontrole!
+        </div>
+    </div>
+
+    <!-- QUIZ - Para Wayground, mas totalmente funcional e autofalado -->
+    <div class="quiz-section">
+        <div class="section-title" style="background:#b0d27b;">🧠 Quiz do Saber Financeiro 🧠</div>
+        <div id="quizContainer">
+            <!-- 3 perguntas simples com opções grandes -->
+            <div class="quiz-question" data-correct="0" id="q1">
+                <p>1️⃣ O que as pessoas usavam ANTES do dinheiro?</p>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-opt="0">🐔 Escambo (troca de coisas)</div>
+                    <div class="quiz-option" data-opt="1">💎 Só dinheiro de plástico</div>
+                    <div class="quiz-option" data-opt="2">📱 Pix</div>
+                </div>
+                <div class="quiz-feedback-individual"></div>
+            </div>
+            <div class="quiz-question" data-correct="1" id="q2">
+                <p>2️⃣ Qual é o nome do dinheiro digital do Brasil, criado pelo governo?</p>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-opt="0">💰 Bitcoin</div>
+                    <div class="quiz-option" data-opt="1">🏦 Drex</div>
+                    <div class="quiz-option" data-opt="2">💵 Nota de Real</div>
+                </div>
+                <div class="quiz-feedback-individual"></div>
+            </div>
+            <div class="quiz-question" data-correct="2" id="q3">
+                <p>3️⃣ Nas compras online, o que é importante para não gastar demais?</p>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-opt="0">😡 Comprar tudo que vê</div>
+                    <div class="quiz-option" data-opt="1">📦 Ignorar avaliações</div>
+                    <div class="quiz-option" data-opt="2">🧠 Autocontrole e pensar antes de comprar</div>
+                </div>
+                <div class="quiz-feedback-individual"></div>
+            </div>
+        </div>
+        <div class="quiz-global-result" id="quizResultMsg">
+            ✅ Toque nas respostas para testar seu conhecimento!
+        </div>
+    </div>
+    <div style="text-align: center; padding: 12px; font-size: 1rem;">✨ Parabéns, Artur! Você está aprendendo sobre dinheiro sozinho! ✨</div>
+</div>
+
+<script>
+    (function(){
+        // ------------------------------
+        // 1. AUDIO: Leitura com Web Speech API (voz amigável, português)
+        // ------------------------------
+        let synth = window.speechSynthesis;
+        let currentUtterance = null;
+
+        function speakText(text) {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+            let utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'pt-BR';
+            utterance.rate = 0.9;   // mais lento para compreensão
+            utterance.pitch = 1.0;
+            utterance.volume = 1;
+            currentUtterance = utterance;
+            synth.speak(utterance);
+        }
+
+        // Atribui evento de clique para cada card de aula
+        const cards = document.querySelectorAll('.card-lesson');
+        cards.forEach(card => {
+            const audioText = card.getAttribute('data-audio');
+            if (audioText) {
+                card.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    speakText(audioText);
+                    // feedback visual rápido
+                    card.style.backgroundColor = "#ffe0aa";
+                    setTimeout(() => { card.style.backgroundColor = ""; }, 200);
+                });
+            }
+        });
+
+        // Botão "Ouvir todas as aulas"
+        const readAllBtn = document.getElementById('readAllBtn');
+        if (readAllBtn) {
+            readAllBtn.addEventListener('click', () => {
+                let fullText = "Resumo das cinco aulas de Educação Financeira para o Artur. ";
+                const allAudios = [
+                    "Aula 1: Da troca ao dinheiro. Antes era escambo, trocavam coisas. Depois moedas de metal. O dinheiro ajudou o comércio.",
+                    "Aula 2: Surgimento do papel-moeda. Os recibos de ouro viraram dinheiro de papel. Confiança é muito importante.",
+                    "Aula 3: Dinheiro eletrônico. Pix, cartão e celular. Dinheiro digital é rápido e seguro.",
+                    "Aula 4: Moedas digitais. Drex é do governo. Bitcoin é criptomoeda, valor sobe e desce, risco alto.",
+                    "Aula 5: Comércio digital. Compras online na Shopee, Amazon. Sempre ter autocontrole e não comprar por impulso."
+                ];
+                fullText += allAudios.join(" . ");
+                speakText(fullText);
+            });
+        }
+
+        // --------------------------
+        // 2. DESAFIO DO CLIQUE (Autocontrole e jogo fácil)
+        // --------------------------
+        let clickCount = 0;
+        const clickTargetDiv = document.getElementById('clickTargetBtn');
+        const feedbackDiv = document.getElementById('clickFeedback');
+        const challengeBox = document.getElementById('clickChallengeBox');
+
+        function updateClickChallenge() {
+            if (clickCount === 0) {
+                feedbackDiv.innerHTML = "🔁 Clique 1 vez para aprender! Você tem autocontrole!";
+            } else if (clickCount === 1) {
+                feedbackDiv.innerHTML = "✅ Muito bem! Você clicou com calma. Esse é o autocontrole: pensar antes de agir!";
+                speakText("Muito bem! Você tem autocontrole, pensou antes de clicar? Isso é ótimo nas compras online!");
+            } else if (clickCount >= 2) {
+                feedbackDiv.innerHTML = "🎉 Você é demais! Lembre-se: nas compras virtuais, respire e decida com calma, igual você fez aqui! 🎉";
+                if(clickCount === 2) speakText("Parabéns! Você controlou os cliques. Autocontrole é esperar e escolher a melhor hora para comprar.");
+            }
+            // se clicar mais de 3 vezes, apenas diverte
+            if(clickCount > 3) {
+                feedbackDiv.innerHTML = "😄 Uau! Você está praticando! Ótimo, mas lembre-se: sempre pausar antes de comprar é um superpoder!";
+            }
+        }
+
+        // ao clicar no botão grande
+        if (clickTargetDiv) {
+            clickTargetDiv.addEventListener('click', (e) => {
+                e.stopPropagation();
+                clickCount++;
+                if (clickCount <= 3) {
+                    updateClickChallenge();
+                } else {
+                    feedbackDiv.innerHTML = "💡 Legal! Você clicou várias vezes, mas nas compras online, respire antes de clicar em 'comprar'. Você consegue!";
+                    speakText("Continue praticando o autocontrole. É uma habilidade incrível, Artur!");
+                }
+                // animação
+                clickTargetDiv.style.transform = "scale(0.95)";
+                setTimeout(() => { clickTargetDiv.style.transform = ""; }, 120);
+            });
+        }
+
+        // reforço inicial automático: tenta dar boas vindas faladas assim que a página carregar (mas só se interação permitir)
+        setTimeout(() => {
+            let welcomeMsg = "Olá Artur! Esta atividade é só para você. Clique nos cards para ouvir as aulas, faça o desafio do clique e responda o quiz. Você consegue sozinho!";
+            speakText(welcomeMsg);
+        }, 800);
+        
+        // --------------------------
+        // 3. QUIZ INTERATIVO (simples, sem necessidade de leitura intensa)
+        // --------------------------
+        const quizQuestions = document.querySelectorAll('.quiz-question');
+        // Armazenar respostas dos usuários
+        let userAnswers = new Array(quizQuestions.length).fill(null);
+        let correctCount = 0;
+        const quizResultSpan = document.getElementById('quizResultMsg');
+
+        function updateGlobalResult() {
+            let answeredCount = userAnswers.filter(a => a !== null).length;
+            if (answeredCount === quizQuestions.length) {
+                // calcula acertos
+                let acertos = 0;
+                quizQuestions.forEach((q, idx) => {
+                    const correctVal = parseInt(q.getAttribute('data-correct'));
+                    if (userAnswers[idx] === correctVal) acertos++;
+                });
+                correctCount = acertos;
+                if (correctCount === quizQuestions.length) {
+                    quizResultSpan.innerHTML = "🏆 QUIZ COMPLETO! PARABÉNS, ARTUR! Você é um expert em Educação Financeira! 🏆";
+                    speakText("Uau! Você acertou todas as perguntas! Parabéns, Artur, você aprendeu muito sobre dinheiro!");
+                } else {
+                    quizResultSpan.innerHTML = `📚 Você acertou ${correctCount} de ${quizQuestions.length}. Continue aprendendo! Toque nos cards para revisar. 📚`;
+                    speakText(`Você acertou ${correctCount} perguntas. Muito bom, Artur! Pode revisar as aulas se quiser.`);
+                }
+            } else {
+                quizResultSpan.innerHTML = `✅ Já respondidas ${answeredCount} de ${quizQuestions.length}. Continue o quiz! ✅`;
+            }
+        }
+
+        // Configurar cada pergunta
+        quizQuestions.forEach((questionElem, qIndex) => {
+            const options = questionElem.querySelectorAll('.quiz-option');
+            const feedbackSpan = questionElem.querySelector('.quiz-feedback-individual');
+            const correctAnswer = parseInt(questionElem.getAttribute('data-correct'));
+            
+            options.forEach(opt => {
+                opt.addEventListener('click', (e) => {
+                    const selectedValue = parseInt(opt.getAttribute('data-opt'));
+                    userAnswers[qIndex] = selectedValue;
+                    
+                    // fornecer feedback visual e falado (simples)
+                    let isCorrect = (selectedValue === correctAnswer);
+                    if (isCorrect) {
+                        feedbackSpan.innerHTML = "🎉 Correta! Muito bem! 🎉";
+                        feedbackSpan.style.color = "#2b6e1a";
+                        speakText("Resposta correta! Parabéns!");
+                        // destacar opção correta
+                        options.forEach(o => o.style.background = "#cbe5b4");
+                        opt.style.background = "#9ece6b";
+                    } else {
+                        let correctText = "";
+                        if (qIndex === 0) correctText = "A resposta certa é escambo, as trocas diretas.";
+                        else if (qIndex === 1) correctText = "A resposta certa é Drex, o Real digital.";
+                        else correctText = "A resposta certa é autocontrole antes de comprar.";
+                        feedbackSpan.innerHTML = `❌ Quase! ${correctText} Tente lembrar da aula. ❌`;
+                        feedbackSpan.style.color = "#b33f00";
+                        speakText(`Ops, não foi dessa vez. ${correctText}`);
+                        opt.style.background = "#f3bc9b";
+                        setTimeout(() => { opt.style.background = ""; }, 400);
+                    }
+                    
+                    // desabilitar outras opções para não confundir? Para manter simples, não bloqueamos
+                    // mas garantimos que após responder o feedback não mude a não ser que clique outra opção
+                    // Atualiza resultado global
+                    updateGlobalResult();
+                    
+                    // opção de também ler a pergunta? se quiser apenas resposta.
+                    // E também destacar a resposta correta só para reforço
+                    if(!isCorrect){
+                        // Mostra qual era a correta nas opções por 2 segundos (estilo ajuda)
+                        options.forEach(optItem => {
+                            if(parseInt(optItem.getAttribute('data-opt')) === correctAnswer){
+                                optItem.style.transition = "0.2s";
+                                optItem.style.background = "#ffd966";
+                                setTimeout(() => {
+                                    if(parseInt(optItem.getAttribute('data-opt')) === correctAnswer)
+                                        optItem.style.background = "";
+                                }, 1500);
+                            }
+                        });
+                    } else {
+                        // se acertou mantém cor verde por um tempo
+                        setTimeout(() => {
+                            opt.style.background = "";
+                        }, 1000);
+                    }
+                    
+                    // Ao clicar, falar um resumo do conteúdo? (opcional reforço)
+                    if(qIndex === 0 && isCorrect) speakText("O escambo foi a primeira forma de troca antes do dinheiro. Você aprendeu bem!");
+                    if(qIndex === 1 && isCorrect) speakText("Drex é o dinheiro digital seguro do Brasil. Você acertou!");
+                    if(qIndex === 2 && isCorrect) speakText("Autocontrole evita dívidas nas compras online. Muito bem Artur!");
+                });
+            });
+        });
+        
+        // Bônus: permitir que ao clicar nos resultados globais, leia em voz alta
+        if(quizResultSpan) {
+            quizResultSpan.addEventListener('click', () => {
+                let resultText = quizResultSpan.innerText;
+                speakText(resultText);
+            });
+        }
+        
+        // Extra: Tocar nos cards novamente
+        // Para melhor experiência, incluímos também leitura automática do desafio quando clicar no feedback
+        feedbackDiv.addEventListener('click', () => {
+            speakText(feedbackDiv.innerText);
+        });
+        
+        // Adicionar função para ler a pergunta se tocar no texto dela (acessível)
+        const allQuestionP = document.querySelectorAll('.quiz-question p');
+        allQuestionP.forEach(p => {
+            p.addEventListener('click', () => {
+                let questionText = p.innerText;
+                speakText(questionText);
+            });
+        });
+        
+        // garantir que não há sobreposição de voz
+        window.addEventListener('beforeunload', () => {
+            if(synth.speaking) synth.cancel();
+        });
+    })();
+</script>
+</body>
+</html>
